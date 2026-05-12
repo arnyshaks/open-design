@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crimson Sweets — Авторські цукерки та шоколад</title>
+  <style>
+    /* ── tokens ─────────────────────────────────────────────────────── */
+    :root {
+      --bg:          #0c0a0b;
+      --surface:     #1a1416;
+      --surface-2:   #251d20;
+      --fg:          #f2ede8;
+      --muted:       #9a8a8e;
+      --border:      #2e2428;
+      --accent:      #c41e3a;
+      --accent-h:    #e63950;
+      --accent-soft: color-mix(in oklch, #c41e3a 16%, transparent);
+      --gold:        #d4a843;
+      --gold-soft:   color-mix(in oklch, #d4a843 18%, transparent);
+
+      --font-display: 'Didot', 'Bodoni MT', 'Playfair Display', Georgia, serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+      --fs-h1:   clamp(52px, 7vw, 96px);
+      --fs-h2:   clamp(34px, 4.5vw, 56px);
+      --fs-h3:   22px;
+      --fs-lead: 18px;
+      --fs-body: 15px;
+      --fs-meta: 12px;
+
+      --gap-xs:  8px;
+      --gap-sm:  12px;
+      --gap-md:  20px;
+      --gap-lg:  32px;
+      --gap-xl:  56px;
+      --gap-2xl: 96px;
+      --container: 1160px;
+      --gutter:    40px;
+      --radius:    10px;
+      --radius-lg: 18px;
+    }
+
+    /* ── reset ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+
+    /* ── layout ─────────────────────────────────────────────────────── */
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section    { padding-block: clamp(64px, 10vw, 112px); }
+    .section + .section { border-top: 1px solid var(--border); }
+
+    /* ── type ───────────────────────────────────────────────────────── */
+    .display {
+      font-family: var(--font-display);
+      font-size: var(--fs-h1);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+    }
+    .h2 {
+      font-family: var(--font-display);
+      font-size: var(--fs-h2);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+    .h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.65; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); }
+
+    /* ── nav ────────────────────────────────────────────────────────── */
+    .topnav {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in oklch, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-block: 16px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: var(--gap-lg); }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-actions { display: flex; align-items: center; gap: var(--gap-sm); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── buttons ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--fg);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-h); border-color: var(--accent-h); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding-inline: 8px;
+    }
+    .btn-ghost:hover { color: var(--fg); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* ── hero ───────────────────────────────────────────────────────── */
+    .hero-wrap {
+      padding-block: clamp(80px, 14vw, 160px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse at 50% 0%, color-mix(in oklch, var(--accent) 20%, transparent) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--gap-2xl);
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
+    .hero-text { max-width: 22ch; }
+    .hero-title { margin-block: var(--gap-md) var(--gap-lg); }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-cta { display: flex; gap: var(--gap-sm); flex-wrap: wrap; margin-top: var(--gap-lg); }
+
+    /* badge floating beside hero */
+    .hero-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      text-align: center;
+      min-width: 200px;
+      position: relative;
+    }
+    .hero-badge::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      pointer-events: none;
+    }
+    .hero-badge-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+    .hero-badge-label { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    /* ── product grid ───────────────────────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-lg);
+    }
+    @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .products-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .product-card:hover {
+      border-color: color-mix(in oklch, var(--accent) 50%, var(--border));
+      transform: translateY(-3px);
+    }
+    .product-thumb {
+      aspect-ratio: 4 / 3;
+      background:
+        linear-gradient(135deg,
+          color-mix(in oklch, var(--accent) 22%, transparent),
+          color-mix(in oklch, var(--gold) 12%, transparent));
+      display: grid;
+      place-items: center;
+      font-size: 52px;
+    }
+    .product-body { padding: 20px; }
+    .product-name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+    .product-desc { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.5; }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: var(--gap-md);
+    }
+    .price {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+    .badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: absolute;
+      top: 12px; right: 12px;
+    }
+
+    /* ── features ───────────────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-lg);
+    }
+    @media (max-width: 760px) { .features-grid { grid-template-columns: 1fr; } }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: grid; place-items: center;
+      color: var(--accent);
+      margin-bottom: var(--gap-md);
+    }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .feature-body  { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    /* ── quote ──────────────────────────────────────────────────────── */
+    .quote-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .quote-inner { max-width: 760px; margin-inline: auto; text-align: center; }
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 120px;
+      line-height: 0.7;
+      color: var(--accent);
+      opacity: 0.22;
+    }
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+    }
+    .quote-attr { color: var(--muted); font-size: 13px; margin-top: var(--gap-md); }
+
+    /* ── stats band ─────────────────────────────────────────────────── */
+    .stats-band {
+      background: var(--surface-2);
+      border-block: 1px solid var(--border);
+      padding-block: clamp(40px, 6vw, 64px);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap-lg);
+      text-align: center;
+    }
+    @media (max-width: 760px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+    .stat-label { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+    /* ── cta strip ──────────────────────────────────────────────────── */
+    .cta-strip {
+      text-align: center;
+      padding-block: clamp(80px, 12vw, 140px);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 500px;
+      background: radial-gradient(ellipse at 50% 100%, color-mix(in oklch, var(--accent) 18%, transparent) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-strip-inner { position: relative; max-width: 600px; margin-inline: auto; }
+    .cta-strip .h2 { margin-bottom: var(--gap-md); }
+    .cta-strip .lead { margin-bottom: var(--gap-lg); }
+    .cta-strip-buttons { display: flex; gap: var(--gap-sm); justify-content: center; flex-wrap: wrap; }
+
+    /* ── divider ─────────────────────────────────────────────────────  */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--gap-lg);
+      margin-bottom: var(--gap-xl);
+      flex-wrap: wrap;
+    }
+
+    /* ── footer ─────────────────────────────────────────────────────── */
+    .pagefoot {
+      border-top: 1px solid var(--border);
+      padding-block: var(--gap-xl);
+    }
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--gap-md);
+    }
+    .foot-links { display: flex; gap: var(--gap-lg); }
+    .foot-links a { font-size: 13px; color: var(--muted); }
+    .foot-links a:hover { color: var(--fg); }
+    .foot-copy { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <span class="logo"><span>Crimson</span> Sweets</span>
+      <nav class="nav-links">
+        <a href="#products">Магазин</a>
+        <a href="#about">Про нас</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm">Увійти</button>
+        <button class="btn btn-primary btn-sm">Кошик (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section data-od-id="hero">
+      <div class="container hero-wrap">
+        <div class="hero-glow"></div>
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Авторська кондитерська · з 2018</p>
+            <h1 class="display hero-title">
+              Мистецтво<br>
+              <em>солодкого</em><br>
+              смаку
+            </h1>
+            <p class="lead">Ручна робота, найкращий бельгійський шоколад та натуральні інгредієнти. Кожна цукерка — маленький витвір мистецтва.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary">Замовити зараз</button>
+              <button class="btn btn-secondary">Дивитись каталог →</button>
+            </div>
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-num">47</div>
+            <div class="hero-badge-label">авторських<br>рецептів</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band" data-od-id="stats">
+      <div class="container">
+        <div class="stats-row">
+          <div>
+            <div class="stat-num">12K+</div>
+            <div class="stat-label">задоволених клієнтів</div>
+          </div>
+          <div>
+            <div class="stat-num">47</div>
+            <div class="stat-label">видів цукерок</div>
+          </div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-label">років досвіду</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">натуральний склад</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products" data-od-id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2 class="h2" style="margin-top: 10px;">Наші хіти продажів</h2>
+          </div>
+          <button class="btn btn-secondary">Весь каталог →</button>
+        </div>
+        <div class="products-grid">
+
+          <div class="product-card">
+            <div class="badge-new">Новинка</div>
+            <div class="product-thumb">🍫</div>
+            <div class="product-body">
+              <div class="product-name">Трюфелі «Нічна вишня»</div>
+              <div class="product-desc">Бельгійський темний шоколад 72%, мараскіновий лікер, кірш. Тане на язиці.</div>
+              <div class="product-footer">
+                <span class="price">₴380 / 200г</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-thumb">🍬</div>
+            <div class="product-body">
+              <div class="product-name">Карамель «Морська сіль»</div>
+              <div class="product-desc">М'яка вершкова карамель з кристалами флер-де-сель. Класика жанру.</div>
+              <div class="product-footer">
+                <span class="price">₴290 / 150г</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="badge-new">Хіт</div>
+            <div class="product-thumb">🍮</div>
+            <div class="product-body">
+              <div class="product-name">Праліне «Золотий ліс»</div>
+              <div class="product-desc">Лісові горіхи, мигдаль, молочний шоколад Callebaut. Хрустить і не відпускає.</div>
+              <div class="product-footer">
+                <span class="price">₴420 / 250г</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-thumb">🍊</div>
+            <div class="product-body">
+              <div class="product-name">Ганаш «Цитрусовий бриз»</div>
+              <div class="product-desc">Апельсин, юзу, білий шоколад Valrhona. Свіжість у кожному шматочку.</div>
+              <div class="product-footer">
+                <span class="price">₴350 / 180г</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-thumb">🌹</div>
+            <div class="product-body">
+              <div class="product-name">Пастила «Троянда й малина»</div>
+              <div class="product-desc">Справжня French pâte de fruit. Натуральна ягода, пелюстки троянди, без барвників.</div>
+              <div class="product-footer">
+                <span class="price">₴310 / 160г</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-thumb">🎁</div>
+            <div class="product-body">
+              <div class="product-name">Подарунковий набір «Кримзон»</div>
+              <div class="product-desc">Кращий асортимент у фірмовій коробці ручної роботи. Ідеально для подарунка.</div>
+              <div class="product-footer">
+                <span class="price">₴1 290 / набір</span>
+                <button class="btn btn-primary btn-sm">В кошик</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="about" data-od-id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Чому ми</p>
+            <h2 class="h2" style="margin-top: 10px;">Якість у кожній<br>деталі</h2>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div class="feature-title">Авторська рецептура</div>
+            <div class="feature-body">Кожен рецепт розроблений нашим шоколатьє з 15-річним досвідом у кращих кондитерських Брюсселя та Парижа. Ніяких компромісів зі смаком.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <div class="feature-title">Доставка по Україні</div>
+            <div class="feature-body">Відправляємо в термобоксах з охолоджувачами. Доставка 1–2 дні по Києву, 2–3 дні по Україні. Безкоштовно від 800 грн.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <div class="feature-title">Подарункове пакування</div>
+            <div class="feature-body">Фірмові коробки, стрічки та персональна листівка від руки. Можна замовити готовий подарунок прямо на адресу отримувача.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section quote-section" data-od-id="quote">
+      <div class="container">
+        <div class="quote-inner">
+          <div class="quote-mark">"</div>
+          <blockquote class="quote-text">
+            Купувала трюфелі «Нічна вишня» на день народження чоловіку. Він сказав, що це найкраще, що він куштував у житті. Тепер замовляємо щомісяця.
+          </blockquote>
+          <p class="quote-attr">— Олена Ковальчук, Київ · ★★★★★</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="section cta-strip" id="contact" data-od-id="cta-strip">
+      <div class="container">
+        <div class="cta-strip-inner">
+          <p class="eyebrow" style="margin-bottom: 16px;">Готові до солодкого?</p>
+          <h2 class="h2">Перший замовлення — зі знижкою 10%</h2>
+          <p class="lead" style="margin-top: 16px; margin-bottom: 32px;">Введіть CRIMSON10 при оформленні. Діє на весь каталог, включно з наборами.</p>
+          <div class="cta-strip-buttons">
+            <button class="btn btn-primary">Замовити зараз</button>
+            <button class="btn btn-secondary">Написати нам</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container foot-inner">
+      <span class="logo" style="font-size:18px;"><span style="color:var(--accent)">Crimson</span> Sweets</span>
+      <nav class="foot-links">
+        <a href="#">Каталог</a>
+        <a href="#">Доставка</a>
+        <a href="#">Контакти</a>
+        <a href="#">Instagram</a>
+      </nav>
+      <span class="foot-copy">© 2026 Crimson Sweets · Kyiv, Ukraine</span>
+    </div>
+  </footer>
+
+</body>
+</html>
